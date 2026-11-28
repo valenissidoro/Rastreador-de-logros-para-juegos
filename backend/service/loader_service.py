@@ -1,7 +1,8 @@
 from patchright.async_api import async_playwright
-import asyncio
 
-async def get_html_from_url(url):
+
+async def get_html_from_url(url: str) -> str:
+    browser = None
     async with async_playwright() as p:
         try:
             browser = await p.chromium.launch_persistent_context(
@@ -9,14 +10,12 @@ async def get_html_from_url(url):
                 channel="chrome",
                 headless=False,
             )
-            page = await browser.new_page()
+            page = browser.pages[0] if browser.pages else await browser.new_page()
             await page.goto(url, wait_until="domcontentloaded")
-            try:
-             await page.wait_for_selector("div.box.section-holder", timeout=10000)
-            except:
-               await page.title()
-               await page.screenshot(path="debuf_cf.png")
+            await page.wait_for_selector("div.box.section-holder", timeout=60000)
             html = await page.content()
         finally:
-            await browser.close()
-    return html 
+            if browser:
+                await browser.close()
+
+    return html
