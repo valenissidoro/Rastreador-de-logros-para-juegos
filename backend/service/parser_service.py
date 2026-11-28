@@ -1,6 +1,8 @@
 from curl_cffi import requests
 from bs4 import BeautifulSoup
 from backend.models.achv_model import Achv
+from backend.service.loader_service import get_html_from_url
+import asyncio
 
 url = "https://psnprofiles.com/guide/26347-where-the-seeds-fall-trophy-guide"
 
@@ -57,11 +59,8 @@ def get_achv_from_html(html):
 
 
 if __name__ == "__main__":
-    raw_html = open(
-        "/home/valen/Rastreador-de-logros-para-juegos/backend/tests/unit_tests/fixtures/sample_guide.html",
-        encoding="utf-8",
-    ).read()
-    soup = get_html_from_response(raw_html)
+    html = asyncio.run(get_html_from_url(url))
+    soup = get_html_from_response(html)
     achvs = get_achv_from_html(soup)
 
     print(f"Total encontrados: {len(achvs)}")
