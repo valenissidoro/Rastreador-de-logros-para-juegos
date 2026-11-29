@@ -51,17 +51,17 @@ def get_achv_from_html(html):
 
 def build_game_from_html(html: BeautifulSoup, url: str) -> Game:
     section = html.find("div", class_="title-author")
-    game_title = section.get_text(strip=True)
+    h1 = section.find("h3")
+    game_title = h1.get_text(strip=True).removesuffix("Trophy Guide").strip()
     game_url = url
     game_achievements = get_achv_from_html(html)
+    new_game = Game(title=game_title,
+                    url = game_url,
+                    achievements= game_achievements)
+
+    return new_game
 
 if __name__ == "__main__":
     html = asyncio.run(get_html_from_url(url))
     soup = get_html_from_response(html)
-    achvs = get_achv_from_html(soup)
-    print("TITLE:", soup.title.get_text(strip=True) if soup.title else "SIN TITLE")
-    print("SECTIONS:", len(soup.find_all("div", class_="box section-holder")))
-
-    print(f"Total encontrados: {len(achvs)}")
-    for a in achvs[:3]:
-        print(a)
+    game = build_game_from_html(soup,url)
