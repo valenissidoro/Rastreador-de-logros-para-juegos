@@ -2,9 +2,8 @@ from backend.models.achv_model import Achv
 from pydantic import BaseModel
 
 class Game(BaseModel):
-    id : str
+    id : str | None = None
     title: str
-    platform: str
     url : str | None = NotImplementedError
     achievements : list[Achv] = []
 
