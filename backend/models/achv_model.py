@@ -9,13 +9,14 @@ class Tags(StrEnum):
     Unmissable = "UNMISSABLE"
     Collectable = "COLLECTABLE"
     RNG = "RNG"
-    Multiplayer = "MULTIPLAYER"
+    Multiplayer = "MULTIPLAYER ONLY"
     TimeLimited = "TIME LIMITED"
     Buggy = "BUGGY"
     Stackable = "STACKABLE"
     TwoController = "TWO CONTROLLER"
     DifficultySpecific = "DIFFICULTY SPECIFIC"
     PostGame = "POST GAME"
+    SideQuest = "SIDE QUEST"
 
 
 class Achv(BaseModel):
