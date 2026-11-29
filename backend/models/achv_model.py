@@ -1,7 +1,6 @@
 from enum import StrEnum
 from pydantic import BaseModel
 
-
 class Tags(StrEnum):
     Story = "STORY"
     Missable = "MISSABLE"
@@ -13,11 +12,12 @@ class Tags(StrEnum):
     TimeLimited = "TIME LIMITED"
     Buggy = "BUGGY"
     Stackable = "STACKABLE"
-    TwoController = "TWO CONTROLLER"
+    TwoController = "2 CONTROLLERS"
+    ThreeController = "3 CONTROLLERS"
     DifficultySpecific = "DIFFICULTY SPECIFIC"
     PostGame = "POST GAME"
     SideQuest = "SIDE QUEST"
-
+    DLCRequired = "DLC Required"
 
 class Achv(BaseModel):
     id: int
