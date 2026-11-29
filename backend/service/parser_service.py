@@ -2,9 +2,10 @@ from bs4 import BeautifulSoup
 from backend.models.achv_model import Achv
 from backend.models.game_model import Game
 from backend.service.loader_service import get_html_from_url
+from backend.repository.game_repository import save_game
 import asyncio
 
-url = "https://psnprofiles.com/guide/25956-i-am-cat-trophy-guide"
+url = "https://psnprofiles.com/guide/26010-hot-wheels-infinite-rush-trophy-guide"
 
 def get_html_from_response(response):
     html = BeautifulSoup(response, "html.parser")
@@ -15,17 +16,19 @@ def get_achv_from_html(html):
     achievements = []
     section = html.find_all("div", class_="box section-holder")
 
-    for id, sec in enumerate(section, start=1):
+    for sec in section:
         if not sec.find("table", class_="zebra"):
             continue
         else:
             sibling = sec.find_next_sibling("div")
             title_parent = sec.find("a", class_="title")
             title_text = title_parent.get_text(strip=True)
+            if not sibling or not sibling.select_one("div.section-original"):
+                continue
             guide_div = sibling.select_one("div.guide")
             achievements.append(
                 Achv(
-                    id=id,
+                    id=len(achievements) + 1,
                     title=title_text,
                     tag=[
                         tag.get_text(strip=True).upper()
@@ -65,3 +68,4 @@ if __name__ == "__main__":
     html = asyncio.run(get_html_from_url(url))
     soup = get_html_from_response(html)
     game = build_game_from_html(soup,url)
+    save_game(game)
