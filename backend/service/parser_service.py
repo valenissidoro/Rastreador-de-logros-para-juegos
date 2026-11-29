@@ -5,7 +5,9 @@ from backend.service.loader_service import get_html_from_url
 from backend.repository.game_repository import save_game
 import asyncio
 
-url = "https://psnprofiles.com/guide/26010-hot-wheels-infinite-rush-trophy-guide"
+url = (
+    "https://psnprofiles.com/guide/20905-sea-of-stars-dawn-of-equinox-dlc-trophy-guide"
+)
 
 def get_html_from_response(response):
     html = BeautifulSoup(response, "html.parser")
