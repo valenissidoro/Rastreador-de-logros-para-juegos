@@ -13,3 +13,6 @@ class Game(BaseModel):
 
 class GameLibrary(BaseModel):
     games: list[Game] = []
+
+class GameCreate(BaseModel):
+    url:str
