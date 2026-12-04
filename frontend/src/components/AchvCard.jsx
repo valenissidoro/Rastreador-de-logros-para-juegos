@@ -1,9 +1,9 @@
 import './AchvCard.css';
 
-export default function AchvCard({ achievements }) {
+export default function AchvCard({ achievements, onToggle }) {
   const listAchvs = achievements.map((achv) => (
     <li key={achv.id} className="achvCard">
-      <input type="checkbox" checked={achv.unlocked} readOnly />
+      <input type="checkbox" checked={achv.unlocked} onChange={()=>onToggle(achv.id)} />
       <div>
         <h3>{achv.title}</h3>
         <span>[{achv.tag.join(', ')}]</span>

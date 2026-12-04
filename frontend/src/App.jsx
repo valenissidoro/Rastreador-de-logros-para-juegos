@@ -2,9 +2,7 @@ import './App.css'
 import AchvCard from './components/AchvCard'; 
 import GameCard from './components/GameCard';
 import { useState } from 'react';
-
-export default function MyApp() {         // export default define la funcion principal. todo el resto es solo function
-  const listGames = [
+const listGames = [
     {
         title: "Im a Cat",
         url: "https://psn.com/Im-a-Cat",
@@ -29,7 +27,7 @@ export default function MyApp() {         // export default define la funcion pr
     },
     {
         title: "Jumping",
-        url: "https://psn.com/Im-a-Cat",
+        url: "https://psnprofiles.com/guide/26315-phantom-blade-zero-trophy-guide",
         achievements: [ 
         {   
             id:1,
@@ -50,19 +48,31 @@ export default function MyApp() {         // export default define la funcion pr
         }]
     }
   ]
+
+export default function MyApp() {         // export default define la funcion principal. todo el resto es solo function
   
+  const [games, setGames] = useState(listGames)
   const [selected_game, setSelectedGame] = useState(null)
- 
+  const activeGame = games.find((game) => game.url === selected_game);
+
+  function handleClickedAchievement(achvid){
+
+    setGames(games.map((game)=> game.url === selected_game ?
+      {...game, achievements: game.achievements.map((achv)=> achv.id === achvid ?
+        {...achv, unlocked: !achv.unlocked} : achv)} : game))
+      }
+
+
   return (
     <div>
       <h1>Rastreador de Logros</h1>
       <h2>Juegos</h2>
       <ul>
         {listGames.map((game) =>(
-          <GameCard key={game.url} game={game} onSelect={()=>setSelectedGame(game)}/>
+          <GameCard key={game.url} game={game} onSelect={()=>setSelectedGame(game.url)}/>
         ))}
       </ul> 
-      {selected_game && (<AchvCard achievements={selected_game.achievements}/>
+      {activeGame && (<AchvCard achievements={activeGame.achievements} onToggle={handleClickedAchievement}/>
     )} 
     </div>
   );
