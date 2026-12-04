@@ -1,3 +1,12 @@
+.avatar {
+  border-radius: 50%;
+  border-color: rgb(226, 235, 232);
+  border-width: 200pt;
+  color:rgb(3, 8, 8);
+  background-color: rgb(231, 238, 238);
+  width: 100pt;
+  height: 100pt;
+}
 .counter {
   font-size: 16px;
   padding: 5px 10px;
