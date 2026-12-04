@@ -1,4 +1,4 @@
-import './App.css'
+
 import AchvCard from './components/AchvCard'; 
 import GameCard from './components/GameCard';
 import UrlBox from './components/UrlBox';
@@ -64,22 +64,43 @@ export default function MyApp() {         // export default define la funcion pr
     }
   }
   return (
-    <div>
-      <h1>Rastreador de Logros</h1>
-      <h2>Juegos</h2>
-      <form onSubmit={handleNewUrl}>
-        <UrlBox onChange={setUrl} value={url} />
-        <button type='submit'>
-          Agregar Nuevo Juego
-        </button>
-      </form>
-      <ul>
-        {games.map((game) =>(
-          <GameCard key={game.url} game={game} onSelect={()=>setSelectedGame(game.url)}/>
-        ))}
-      </ul> 
-      {activeGame && (<AchvCard achievements={activeGame.achievements} onToggle={handleClickedAchievement}/>
-    )} 
+    <div className="min-h-screen bg-gray-950 px-4 py-8 text-white">
+      <div className="mx-auto max-w-6xl">
+        <h1 className="mb-2 text-center text-3xl font-bold tracking-tight text-white">
+          Rastreador de Logros
+        </h1>
+        <h2 className="mb-6 text-center text-lg font-medium text-gray-400">
+          Juegos
+        </h2>
+
+        <form onSubmit={handleNewUrl} className="mb-8 flex items-center gap-3">
+          <UrlBox onChange={setUrl} value={url} />
+          <button
+            type="submit"
+            disabled={loading}
+            className="rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            {loading ? 'Buscando guía...' : 'Agregar Nuevo Juego'}
+          </button>
+        </form>
+
+        <ul className="mb-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {games.map((game) => (
+            <GameCard
+              key={game.url}
+              game={game}
+              onSelect={() => setSelectedGame(game.url)}
+            />
+          ))}
+        </ul>
+
+        {activeGame && (
+          <AchvCard
+            achievements={activeGame.achievements}
+            onToggle={handleClickedAchievement}
+          />
+        )}
+      </div>
     </div>
   );
 }
