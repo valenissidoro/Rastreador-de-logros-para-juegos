@@ -18,6 +18,7 @@ class Tags(StrEnum):
     PostGame = "POST GAME"
     SideQuest = "SIDE QUEST"
     DLCRequired = "DLC Required"
+    ONLINEREQUIRED = "ONLINE REQUIRED"
 
 class Achv(BaseModel):
     id: int
