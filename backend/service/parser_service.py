@@ -5,10 +5,6 @@ from backend.service.loader_service import get_html_from_url
 from backend.repository.game_repository import save_game
 import asyncio
 
-url = (
-    "https://psnprofiles.com/guide/20905-sea-of-stars-dawn-of-equinox-dlc-trophy-guide"
-)
-
 def get_html_from_response(response):
     html = BeautifulSoup(response, "html.parser")
     return html
@@ -66,8 +62,10 @@ def build_game_from_html(html: BeautifulSoup, url: str) -> Game:
 
     return new_game
 
-if __name__ == "__main__":
-    html = asyncio.run(get_html_from_url(url))
+
+async def create_and_save_game(url: str) -> Game:
+    html = await get_html_from_url(url)
     soup = get_html_from_response(html)
-    game = build_game_from_html(soup,url)
+    game = build_game_from_html(soup, url)
     save_game(game)
+    return game
