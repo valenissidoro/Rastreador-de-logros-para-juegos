@@ -2,60 +2,32 @@ import './App.css'
 import AchvCard from './components/AchvCard'; 
 import GameCard from './components/GameCard';
 import UrlBox from './components/UrlBox';
-import { useState } from 'react';
-const listGames = [
-    {
-        title: "Im a Cat",
-        url: "https://psn.com/Im-a-Cat",
-        achievements: [ 
-        {   
-            id:1,
-            title: 'Jumping',
-            tag: ["MISSABLE", "STORY"],
-            description: "Jump",
-            guide: "jump",
-            unlocked: false
-        },
-        {
-            id:2,
-            title: 'Swimming',
-            tag: ["STORY"],
-            description: "Swim",
-            guide: "Swim",
-            unlocked: false
-            
-        }]
-    },
-    {
-        title: "Jumping",
-        url: "https://psnprofiles.com/guide/26315-phantom-blade-zero-trophy-guide",
-        achievements: [ 
-        {   
-            id:1,
-            title: 'Swiming',
-            tag: ["STORY"],
-            description: "Jump",
-            guide: "jump",
-            unlocked: true
-        },
-        {
-            id:2,
-            title: 'Run',
-            tag: [],
-            description: "Swim",
-            guide: "Swim",
-            unlocked: false
-            
-        }]
-    }
-  ]
+import { useState, useEffect } from 'react';
 
 export default function MyApp() {         // export default define la funcion principal. todo el resto es solo function
   
-  const [games, setGames] = useState(listGames);
+  const [games, setGames] = useState([]);
   const [selected_game, setSelectedGame] = useState(null);
   const [url, setUrl] = useState('')
+  const [loading, setLoading] = useState(false);
   const activeGame = games.find((game) => game.url === selected_game);
+
+  useEffect(()=>{
+    async function loadGames() {
+      try {
+        const response = await fetch('http://127.0.0.1:8000/games/');
+        if(!response.ok){
+          throw new Error(`Error HTTP: ${response.status}`);
+        }
+        const data = await response.json();
+        setGames(data)
+      }
+      catch(error) {
+        console.error('Error al cargar los juegos:', error)
+      }
+    }
+    loadGames();
+  }, []);
 
   function handleClickedAchievement(achvid){
 
@@ -64,33 +36,32 @@ export default function MyApp() {         // export default define la funcion pr
         {...achv, unlocked: !achv.unlocked} : achv)} : game))
       }
     
-  function handleNewUrl(e){
+  async function handleNewUrl(e){
     e.preventDefault()
+    const trimmedUrl = url.trim()
     if (!url.trim() || games.some((g) => g.url === url)) return;
-    const newGame = {title: "NewMockGame",
-                    url: url,
-                    achievements: [
-                      {
-                            id:1,
-                            title: 'Jumping',
-                            tag: ["MISSABLE", "STORY"],
-                            description: "Jump",
-                            guide: "jump",
-                            unlocked: false
-                        },
-                        {
-                            id:2,
-                            title: 'Swimming',
-                            tag: ["STORY"],
-                            description: "Swim",
-                            guide: "Swim",
-                            unlocked: false
-                            
-                        }
-                    ]
-               }
-    setGames([...games, newGame] )
-    setUrl('')
+    setLoading(true);
+    try {
+      const response = await fetch('http://127.0.0.1:8000/games/', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ url: trimmedUrl }),
+      });
+
+      if (!response.ok) {
+        throw new Error(`Error HTTP: ${response.status}`);
+      }
+
+      const newGame = await response.json();
+      setGames((prevGames) => [...prevGames, newGame]);
+      setUrl('');
+    } catch (error) {
+      console.error('Error al agregar el juego:', error);
+    } finally {
+      setLoading(false);
+    }
   }
   return (
     <div>
