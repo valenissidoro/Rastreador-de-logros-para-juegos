@@ -1,0 +1,30 @@
+/* Saca las viñetas y el margen por defecto de la lista */
+ul {
+  list-style: none;
+  padding: 0pt;
+  margin: 0pt;
+  display: flex;
+  flex-direction: row;
+  gap: 12px; /* Espacio entre cada tarjeta de logro */
+}
+
+/* Estilo de cada tarjeta individual */
+.achvCard {
+  display: flex;          /* Pone el checkbox a la izquierda y el texto a la derecha */
+  align-items: center;
+  gap: 16px;
+  background-color: #1a2424;
+  border: 1px solid #3a4040;
+  border-radius: 8px;
+  padding: 40px;
+  text-align: left;       /* Pisa el text-align: center de Vite */
+}
+
+.achv-item1 {
+  margin: 0 0 4px 0;
+}
+
+.achv-item {
+  margin: 4px 0;
+  color:rgb(168, 110, 34);
+}
