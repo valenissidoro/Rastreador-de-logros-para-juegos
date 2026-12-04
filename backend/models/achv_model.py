@@ -1,5 +1,6 @@
 from enum import StrEnum
-from pydantic import BaseModel
+from pydantic import BaseModel, field_validator
+
 
 class Tags(StrEnum):
     Story = "STORY"
@@ -17,13 +18,28 @@ class Tags(StrEnum):
     DifficultySpecific = "DIFFICULTY SPECIFIC"
     PostGame = "POST GAME"
     SideQuest = "SIDE QUEST"
-    DLCRequired = "DLC Required"
+    DLCRequired = "DLC REQUIRED"
     ONLINEREQUIRED = "ONLINE REQUIRED"
+
+KNOWN_TAGS: set[str] = {t.value for t in Tags}
 
 class Achv(BaseModel):
     id: int
     title: str
-    tag: list[Tags] = []
+    tag: list[Tags | str] = []
     description: str
     guide: str
     unlocked: bool = False
+
+    @field_validator("tag", mode="before")
+    @classmethod
+    def normalize_tags(cls, values: list[str]) -> list[Tags | str]:
+        result = []
+        for v in values:
+            clean = v.strip().upper()
+            try:
+                result.append(Tags(clean))
+            except ValueError:
+                KNOWN_TAGS.add(clean)
+                result.append(clean)
+        return result
