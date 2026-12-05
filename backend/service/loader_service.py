@@ -1,6 +1,6 @@
 from patchright.async_api import async_playwright
-from ..models.game_model import GameLibrary
-from ..repository.game_repository import load_library
+from ..models.game_model import GameLibrary, Game
+from ..repository.game_repository import load_library, get_game_by_url, save_game
 
 
 async def get_html_from_url(url: str) -> str:
@@ -24,3 +24,9 @@ async def get_html_from_url(url: str) -> str:
 
 def get_all_games()->GameLibrary:
     return load_library()
+
+def get_game_with_url(url:str):
+    return get_game_by_url(url)
+
+def save_game_service(game:Game):
+    return save_game(game)

@@ -1,7 +1,7 @@
 from pathlib import Path
 from backend.models.game_model import Game, GameLibrary
 
-GAMES = Path("backend/repository/games.json")
+GAMES = Path(__file__).resolve().parent / "games.json"
 
 def get_game_by_url(url: str) -> Game | None:
     library = load_library()
