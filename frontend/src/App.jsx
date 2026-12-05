@@ -29,10 +29,20 @@ export default function MyApp() {         // export default define la funcion pr
     loadGames();
   }, []);
 
-  function handleClickedAchievement(achvid){
+  async function handleClickedAchievement(achvId){
+    
+    try {
+      await fetch(
+          `http://localhost:8000/games/achievements/${achvId}?url=${encodeURIComponent(activeGame.url)}`,
+          { method: "PATCH" }
+);
+    }
+    catch(error){
+      console.error('Error al guardar el progreso', error);
+    }
 
     setGames(games.map((game)=> game.url === selected_game ?
-      {...game, achievements: game.achievements.map((achv)=> achv.id === achvid ?
+      {...game, achievements: game.achievements.map((achv)=> achv.id === achvId ?
         {...achv, unlocked: !achv.unlocked} : achv)} : game))
       }
     
