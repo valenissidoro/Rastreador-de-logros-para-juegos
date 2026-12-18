@@ -31,3 +31,13 @@ export async function toggleAchievement(achvId, gameUrl) {
   }
   return response.json();
 }
+
+export async function deleteGame(url) {
+  const response = await fetch(`${API_URL}/?url=${encodeURIComponent(url)}`,{
+    method: 'DELETE',
+  });
+  if(!response.ok){
+    throw new Error(`Error HTTP: ${response.status}`);
+  }
+  return response.json()
+}
