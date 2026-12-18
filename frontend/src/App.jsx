@@ -3,6 +3,7 @@ import AchvCard from './components/AchvCard';
 import GameCard from './components/GameCard';
 import UrlBox from './components/UrlBox';
 import { useState, useEffect } from 'react';
+import { getGames, createGame,toggleAchievement,deleteGame } from './services/gameService';
 
 export default function MyApp() {         // export default define la funcion principal. todo el resto es solo function
   
@@ -15,11 +16,7 @@ export default function MyApp() {         // export default define la funcion pr
   useEffect(()=>{
     async function loadGames() {
       try {
-        const response = await fetch('http://127.0.0.1:8000/games/');
-        if(!response.ok){
-          throw new Error(`Error HTTP: ${response.status}`);
-        }
-        const data = await response.json();
+        const data = await getGames();
         setGames(data)
       }
       catch(error) {
@@ -32,10 +29,7 @@ export default function MyApp() {         // export default define la funcion pr
   async function handleClickedAchievement(achvId){
     
     try {
-      await fetch(
-          `http://localhost:8000/games/achievements/${achvId}?url=${encodeURIComponent(activeGame.url)}`,
-          { method: "PATCH" }
-);
+      await toggleAchievement(achvId, activeGame.url);
     }
     catch(error){
       console.error('Error al guardar el progreso', error);
@@ -52,25 +46,26 @@ export default function MyApp() {         // export default define la funcion pr
     if (!url.trim() || games.some((g) => g.url === url)) return;
     setLoading(true);
     try {
-      const response = await fetch('http://127.0.0.1:8000/games/', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ url: trimmedUrl }),
-      });
-
-      if (!response.ok) {
-        throw new Error(`Error HTTP: ${response.status}`);
-      }
-
-      const newGame = await response.json();
+      const newGame = await createGame(trimmedUrl);
       setGames((prevGames) => [...prevGames, newGame]);
       setUrl('');
     } catch (error) {
       console.error('Error al agregar el juego:', error);
     } finally {
       setLoading(false);
+    }
+  }
+
+  async function handleDeleteGame(gameUrl) {
+    try{
+      await deleteGame(gameUrl);
+      setGames((prevGames) => prevGames.filter((game) => game.url != gameUrl));
+      if (selected_game === gameUrl){
+        setSelectedGame(null);
+      }
+    }
+    catch(error){
+      console.error('Error al borrar el juego',error);
     }
   }
   return (
@@ -100,6 +95,7 @@ export default function MyApp() {         // export default define la funcion pr
               key={game.url}
               game={game}
               onSelect={() => setSelectedGame(game.url)}
+              onDelete={() => handleDeleteGame(game.url)}
             />
           ))}
         </ul>

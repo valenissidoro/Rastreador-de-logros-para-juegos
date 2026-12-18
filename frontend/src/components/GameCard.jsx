@@ -1,3 +1,5 @@
+import DeleteButton from "./DeleteButton";
+
 function getProgressColor(percentage) {
   if (percentage === 100) return "bg-emerald-500"; // Platino
   if (percentage >= 70) return "bg-blue-500";     // Recta final
@@ -5,7 +7,7 @@ function getProgressColor(percentage) {
   return "bg-rose-500";                           // Recién arrancando
 }
 
-export default function GameCard({ game, onSelect }) {
+export default function GameCard({ game, onSelect, onDelete }) {
   const total = game.achievements.length;
   const unlocked = game.achievements.filter((a) => a.unlocked).length;
   const percentage = total > 0 ? Math.round((unlocked / total) * 100) : 0;
@@ -13,11 +15,15 @@ export default function GameCard({ game, onSelect }) {
   return (
     <li
       onClick={onSelect}
-      className="flex cursor-pointer flex-col justify-between rounded-xl border border-gray-800 bg-gray-900 p-4 transition hover:border-blue-500 hover:bg-gray-800/80"
+      className="relative flex cursor-pointer flex-col justify-between rounded-xl border border-gray-800 bg-gray-900 p-4 transition hover:border-blue-500 hover:bg-gray-800/80"
     >
-      <h3 className="mb-4 text-lg font-bold text-white">{game.title}</h3>
+      <h3 className="mb-4 pr-6 text-lg font-bold text-white">{game.title}</h3>
 
       <div>
+        <div className="absolute top-2 right-2">
+          <DeleteButton onClick={onDelete} />
+        </div>
+        
         <div className="mb-1.5 flex items-center justify-between text-xs font-medium text-gray-300">
           <span>
             Progreso ({unlocked}/{total})

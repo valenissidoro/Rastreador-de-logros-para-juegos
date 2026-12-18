@@ -36,3 +36,12 @@ def save_game(game:Game)->Game:
     library.games.append(game)
     save_library(library)
     return game
+
+def delete_game(url:str):
+    library = load_library()
+    for index, existing_game in enumerate(library.games):
+        if existing_game.url == url:
+            library.games.pop(index)
+            save_library(library)
+            return True
+    return False
