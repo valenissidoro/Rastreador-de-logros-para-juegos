@@ -3,7 +3,7 @@ import AchvCard from './components/AchvCard';
 import GameCard from './components/GameCard';
 import UrlBox from './components/UrlBox';
 import { useState, useEffect } from 'react';
-import { getGames, createGame,toggleAchievement } from './services/gameService';
+import { getGames, createGame,toggleAchievement,deleteGame } from './services/gameService';
 
 export default function MyApp() {         // export default define la funcion principal. todo el resto es solo function
   
@@ -29,7 +29,7 @@ export default function MyApp() {         // export default define la funcion pr
   async function handleClickedAchievement(achvId){
     
     try {
-      await toogleAchievement(achvId, activeGame.url);
+      await toggleAchievement(achvId, activeGame.url);
     }
     catch(error){
       console.error('Error al guardar el progreso', error);
@@ -53,6 +53,19 @@ export default function MyApp() {         // export default define la funcion pr
       console.error('Error al agregar el juego:', error);
     } finally {
       setLoading(false);
+    }
+  }
+
+  async function handleDeleteGame(gameUrl) {
+    try{
+      await deleteGame(gameUrl);
+      setGames((prevGames) => prevGames.filter((game) => game.url != gameUrl));
+      if (selected_game === gameUrl){
+        setSelectedGame(null);
+      }
+    }
+    catch(error){
+      console.error('Error al borrar el juego',error);
     }
   }
   return (
@@ -82,6 +95,7 @@ export default function MyApp() {         // export default define la funcion pr
               key={game.url}
               game={game}
               onSelect={() => setSelectedGame(game.url)}
+              onDelete={() => handleDeleteGame(game.url)}
             />
           ))}
         </ul>
