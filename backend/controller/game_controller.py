@@ -29,9 +29,9 @@ def toggle_achievement(achvId: int, url: str):
             return ach
     raise HTTPException(status_code=404, detail="No se encontro el logro")
 
-@router.delete("/{game_url}")
-def delete_game(game_url:str):
-    game = get_game_with_url(game_url)
+@router.delete("/")
+def delete_game(url:str):
+    game = get_game_with_url(url)
     if not game:
         raise HTTPException(status_code=404, detail="No se encontro el juego")
-    return delete_game_by_url(url=game_url)
+    return delete_game_by_url(url=url)

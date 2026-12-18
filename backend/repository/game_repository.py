@@ -42,6 +42,6 @@ def delete_game(url:str):
     for index, existing_game in enumerate(library.games):
         if existing_game.url == url:
             library.games.pop(index)
-            save_library()
+            save_library(library)
             return True
     return False
