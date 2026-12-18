@@ -1,6 +1,6 @@
 from fastapi import APIRouter, HTTPException
 from ..service.parser_service import create_and_save_game
-from ..service.loader_service import get_all_games, get_game_with_url, save_game_service
+from ..service.loader_service import get_all_games, get_game_with_url, save_game_service, delete_game_by_url
 from ..models.game_model import GameCreate
 
 router = APIRouter(prefix="/games", tags=["games"])
@@ -28,3 +28,10 @@ def toggle_achievement(achvId: int, url: str):
             save_game_service(game)
             return ach
     raise HTTPException(status_code=404, detail="No se encontro el logro")
+
+@router.patch("/")
+def delete_game(url:str):
+    game = get_game_with_url(url)
+    if not game:
+        raise HTTPException(status_code=404, detail="No se encontro el juego")
+    return delete_game_by_url(url=url)
